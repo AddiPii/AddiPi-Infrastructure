@@ -42,14 +42,6 @@ resource "azurerm_servicebus_namespace" "this" {
   tags                = local.common_tags
 }
 
-resource "azurerm_servicebus_namespace_authorization_rule" "root_manage" {
-  name         = "RootManageSharedAccessKey"
-  namespace_id = azurerm_servicebus_namespace.this.id
-  listen       = true
-  send         = true
-  manage       = true
-}
-
 resource "azurerm_servicebus_queue" "print_queue" {
   name         = local.service_bus_queue_name
   namespace_id = azurerm_servicebus_namespace.this.id
@@ -68,7 +60,7 @@ resource "azurerm_cosmosdb_account" "this" {
   offer_type                    = "Standard"
   kind                          = "GlobalDocumentDB"
   free_tier_enabled             = true
-  analytical_storage_enabled    = true
+  analytical_storage_enabled    = false
   automatic_failover_enabled    = true
   public_network_access_enabled = true
   tags                          = local.common_tags
